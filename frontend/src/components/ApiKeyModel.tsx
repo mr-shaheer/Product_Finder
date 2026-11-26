@@ -71,11 +71,10 @@ interface KeyFieldProps {
   linkText?: string;
   linkHref?: string;
   result?: KeyCheck | null;
-  autoFocus?: boolean;
 }
 
 function KeyField({
-  id, label, hint, placeholder, value, onChange, linkText, linkHref, result, autoFocus,
+  id, label, hint, placeholder, value, onChange, linkText, linkHref, result,
 }: KeyFieldProps) {
   const [visible, setVisible] = useState(false);
 
@@ -89,7 +88,6 @@ function KeyField({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          autoFocus={autoFocus}
           autoComplete="off"
           spellCheck={false}
           className={INPUT_CLASS}
@@ -298,7 +296,6 @@ function ApiKeyModalContent() {
               linkText={info.keyLinkText}
               linkHref={info.keyUrl}
               result={checks?.llm}
-              autoFocus
             />
 
             <KeyField
