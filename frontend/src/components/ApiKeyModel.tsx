@@ -212,9 +212,6 @@ function ApiKeyModalContent() {
     }
   }
 
-  const canSave =
-    llmKey.trim().length > 0 &&
-    (!isCustom || (model.trim().length > 0 && baseUrl.trim().length > 0));
   const canTest = (llmKey.trim() || serpapi.trim()) && !testing;
 
   return (
@@ -266,7 +263,7 @@ function ApiKeyModalContent() {
               <FieldHeader
                 id="llm-model"
                 label="Model"
-                hint={isCustom ? "Required" : "Optional, blank = default"}
+                hint={isCustom ? "Required to search" : "Optional, blank = default"}
               />
               <ComboBox
                 id="llm-model"
@@ -284,7 +281,7 @@ function ApiKeyModalContent() {
               <TextField
                 id="llm-base-url"
                 label="Base URL"
-                hint="Required, https only"
+                hint="Required to search, https only"
                 placeholder="https://your-server.example.com/v1"
                 value={baseUrl}
                 onChange={setBaseUrl}
@@ -294,7 +291,7 @@ function ApiKeyModalContent() {
             <KeyField
               id="llm-key"
               label={`${info.label} API key`}
-              hint="Required"
+              hint="Required to search"
               placeholder={info.keyPlaceholder}
               value={llmKey}
               onChange={(v) => setLlmKeys((prev) => ({ ...prev, [provider]: v }))}
@@ -329,7 +326,7 @@ function ApiKeyModalContent() {
             {testing && <Loader2 className="h-4 w-4 animate-spin" />}
             Test keys
           </Button>
-          <Button onClick={() => saveKeys(currentSettings())} disabled={!canSave}>
+          <Button onClick={() => saveKeys(currentSettings())}>
             Save
           </Button>
         </div>
