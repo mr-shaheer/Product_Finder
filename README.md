@@ -24,7 +24,7 @@
 
 <br/>
 
-[![Live Demo](https://img.shields.io/badge/🚀_LIVE_DEMO-Open_the_app-3346E0?style=for-the-badge&logo=vercel&logoColor=white)](https://your-app.vercel.app)
+[![Live Demo](https://img.shields.io/badge/🚀_LIVE_DEMO-Open_the_app-3346E0?style=for-the-badge&logo=vercel&logoColor=white)](https://productfinder-ai.vercel.app/)
 [![Watch Demo](https://img.shields.io/badge/▶_WATCH-Demo_video-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](#-demo-video)
 [![Read the Docs](https://img.shields.io/badge/📖_DOCS-Jump_to_Quick_Start-111827?style=for-the-badge)](#-quick-start)
 
@@ -890,6 +890,7 @@ No. The backend is **stateless**. Your recent searches and keys live in your bro
 
 Contributions, issues and feature requests are welcome. Check the [issues page](https://github.com/mr-shaheer/Product_Finder/issues).
 
+```bash
 # 1. Fork the repo, then:
 git checkout -b feature/my-feature
 # 2. Make your changes, run the tests and linters
@@ -898,7 +899,7 @@ uv run pytest && uv run ruff check . && (cd frontend && npm run lint)
 git commit -m "Add my feature"
 git push origin feature/my-feature
 # 4. Open a pull request 🎉
-
+```
 
 ---
 
