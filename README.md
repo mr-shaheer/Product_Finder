@@ -893,11 +893,17 @@ Contributions, issues and feature requests are welcome. Check the [issues page](
 ```bash
 # 1. Fork the repo, then:
 git checkout -b feature/my-feature
+```
+```bash
 # 2. Make your changes, run the tests and linters
 uv run pytest && uv run ruff check . && (cd frontend && npm run lint)
+```
+```bash
 # 3. Commit and push
 git commit -m "Add my feature"
 git push origin feature/my-feature
+```
+```bash
 # 4. Open a pull request 🎉
 ```
 
