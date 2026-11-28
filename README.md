@@ -890,26 +890,31 @@ No. The backend is **stateless**. Your recent searches and keys live in your bro
 
 Contributions, issues and feature requests are welcome. Check the [issues page](https://github.com/mr-shaheer/Product_Finder/issues).
 
-**1. Fork the repo, then:**
 
-```bash
-git checkout -b feature/my-feature
-```
+## 🤝 Contributing
 
-**2. Make your changes, run the tests and linters:**
+Contributions, issues and feature requests are welcome. Check the [issues page](https://github.com/mr-shaheer/Product_Finder/issues).
 
-```bash
-uv run pytest && uv run ruff check . && (cd frontend && npm run lint)
-```
+1. **Fork the repo**, then create a feature branch:
 
-**3. Commit and push:**
+   ```bash
+   git checkout -b feature/my-feature
+   ```
 
-```bash
-git commit -m "Add my feature"
-git push origin feature/my-feature
-```
+2. **Make your changes**, run the tests and linters:
 
-**4. Open a pull request 🎉**
+   ```bash
+   uv run pytest && uv run ruff check . && (cd frontend && npm run lint)
+   ```
+
+3. **Commit and push:**
+
+   ```bash
+   git commit -m "Add my feature"
+   git push origin feature/my-feature
+   ```
+
+4. **Open a pull request** 🎉
 
 ---
 
