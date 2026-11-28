@@ -90,7 +90,7 @@
 
 <div align="center">
 
-### 👉 **[your-app.vercel.app](https://your-app.vercel.app)** 👈
+### 👉 **https://productfinder-ai.vercel.app/** 👈
 
 *No account. No sign-up. Paste your own API key and start searching.*
 
@@ -123,32 +123,7 @@
 
 <div align="center">
 
-<!-- ▶ OPTION A (default): YouTube thumbnail that links to the video. Replace YOUR_VIDEO_ID. -->
-<a href="https://www.youtube.com/watch?v=YOUR_VIDEO_ID">
-  <img src="https://img.youtube.com/vi/YOUR_VIDEO_ID/maxresdefault.jpg" alt="Product Finder demo video" width="760"/>
-</a>
-
-**▶️ Click the image to watch the full walkthrough**
-
-</div>
-
-<!--
-═══════════════════════════════════════════════════════════════════════
- OPTION B: Upload the .mp4 straight to GitHub (plays inline, no YouTube)
- 1. Edit this README on github.com
- 2. Drag your .mp4 into the editor
- 3. GitHub gives you a URL like:
-      https://github.com/user-attachments/assets/xxxxxxxx
- 4. Paste that URL on its own line right here. It renders as a player.
-
- OPTION C: Animated GIF preview + link to the full video
- <div align="center">
-   <a href="https://www.youtube.com/watch?v=YOUR_VIDEO_ID">
-     <img src="docs/demo.gif" alt="Product Finder demo" width="760"/>
-   </a>
- </div>
-═══════════════════════════════════════════════════════════════════════
--->
+https://github.com/user-attachments/assets/fd27f46c-9203-4cd5-bd20-86f8152fca03
 
 <details>
 <summary><b>📋 What the demo covers</b></summary>
