@@ -895,26 +895,26 @@ Contributions, issues and feature requests are welcome. Check the [issues page](
 
 Contributions, issues and feature requests are welcome. Check the [issues page](https://github.com/mr-shaheer/Product_Finder/issues).
 
-1. **Fork the repo**, then create a feature branch:
+**Fork the repo**, then create a feature branch:
 
    ```bash
    git checkout -b feature/my-feature
    ```
 
-2. **Make your changes**, run the tests and linters:
+**Make your changes**, run the tests and linters:
 
    ```bash
    uv run pytest && uv run ruff check . && (cd frontend && npm run lint)
    ```
 
-3. **Commit and push:**
+**Commit and push:**
 
    ```bash
    git commit -m "Add my feature"
    git push origin feature/my-feature
    ```
 
-4. **Open a pull request** 🎉
+**Open a pull request** 🎉
 
 ---
 
