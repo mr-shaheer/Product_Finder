@@ -890,6 +890,7 @@ No. The backend is **stateless**. Your recent searches and keys live in your bro
 
 Contributions, issues and feature requests are welcome. Check the [issues page](https://github.com/mr-shaheer/Product_Finder/issues).
 
+<pre align="left"><code>
 # 1. Fork the repo, then:
 git checkout -b feature/my-feature
 
@@ -901,7 +902,7 @@ git commit -m "Add my feature"
 git push origin feature/my-feature
 
 # 4. Open a pull request 🎉
-
+</code></pre>
 
 ---
 
