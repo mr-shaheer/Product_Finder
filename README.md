@@ -137,11 +137,7 @@ https://github.com/user-attachments/assets/fd27f46c-9203-4cd5-bd20-86f8152fca03
 | 3 | ⚡ **Live agent activity** | Real steps streamed from the backend: understand, classify, search, rank |
 | 4 | ❓ **Clarifying question** | A vague request (*"something nice"*) triggers a follow-up instead of a guess |
 | 5 | 🏆 **Results** | Top 3 recommendations, ranked grid, match scores, sorting |
-| 6 | 🆚 **Compare** | Side-by-side comparison of up to 4 products |
-| 7 | 🔬 **Product details** | Per-product AI analysis: overall match, relevance, price fit |
-| 8 | 🛡️ **Guardrail** | A prompt-injection attempt being blocked |
-| 9 | 🌗 **Dark mode** | Theme toggle and recent-search history |
-| 10 | 💻 **CLI** | The same agent runtime running in the terminal |
+| 6 | 🔬 **Product details** | Per-product AI analysis: overall match, relevance, price fit |
 
 </details>
 
@@ -469,7 +465,6 @@ Pick any model that supports **tool calling**. Leave the model blank to use the 
 
 ## 📁 Project Structure
 
-```text
 Product Finder/
 ├── api/
 │   ├── app.py                  # FastAPI app: health, key validation, session reset, SSE search
@@ -517,7 +512,6 @@ Product Finder/
 ├── vercel.json                 # Backend function config (maxDuration: 60)
 ├── .env.example                # Environment template
 └── LICENSE                     # MIT
-```
 
 ---
 
@@ -537,11 +531,18 @@ Product Finder/
 
 ```bash
 git clone https://github.com/mr-shaheer/Product_Finder.git
-cd Product_Finder
+```
 
+```bash
+cd Product_Finder
+```
+
+```bash
 # Backend (recommended)
 uv sync
+```
 
+```bash
 # …or with pip
 pip install -e .
 ```
@@ -565,8 +566,17 @@ uv run uvicorn api.app:app --reload --port 8000
 
 ```bash
 cd frontend
+```
+
+```bash
 echo "VITE_API_BASE_URL=http://localhost:8000" > .env
+```
+
+```bash
 npm install
+```
+
+```bash
 npm run dev
 ```
 
