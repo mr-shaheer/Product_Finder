@@ -6,6 +6,7 @@ import Home from "./pages/Home";
 import Results from "./pages/Results";
 import ProductDetails from "./pages/ProductDetails";
 import Compare from "./pages/Compare";
+import ContentPage from "./pages/ContentPage";
 
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
               <Route path="results" element={<Results />} />
               <Route path="product/:id" element={<ProductDetails />} />
               <Route path="compare" element={<Compare />} />
+              <Route path=":slug" element={<ContentPage />} />
             </Route>
           </Routes>
         </SearchProvider>
