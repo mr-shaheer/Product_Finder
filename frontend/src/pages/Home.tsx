@@ -6,11 +6,12 @@ import { FaqAccordion } from "../components/FaqAccordion";
 import { FAQS, faqJsonLd } from "../data/faqs";
 import { useSearch } from "../context/SearchContext";
 import { useApiKeys } from "../context/ApiKeyContext";
+import seo from "../content/seoPages.json";
 
 const STEPS = [
   {
     title: "Describe what you want",
-    text: "Type what you need: “wireless headphones under $100 with good battery life” No filters or forms Needed.",
+    text: "Type what you need: “wireless headphones under $100 with good battery life” No filters or forms needed.",
   },
   {
     title: "AI searches and ranks",
@@ -18,7 +19,7 @@ const STEPS = [
   },
   {
     title: "Compare and decide",
-    text: "See the top recommendations, read why each one matched, and compare products side by side before you buy from marketplace.",
+    text: "See the top recommendations, read why each one matched, and compare products side by side before you buy from the retailer.",
   },
 ];
 
@@ -33,24 +34,24 @@ export default function Home() {
 
   return (
     <>
-      <title>Product Finder</title>
+      <title>Product Finder | AI Powered Shopping Assistant</title>
       <meta
         name="description"
-        content="Describe what you want and Product Finder's AI searches real products, ranks them with a transparent match score, and lets you compare prices and ratings side by side."
+        content="Describe what you want. Product Finder's AI searches real products, ranks them with a transparent match score and lets you compare them side by side."
       />
       <link rel="canonical" href="https://productfinder-ai.vercel.app/" />
 
       <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-2xl flex-col px-4 sm:px-6">
         <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
-          <p className="text-xs font-medium uppercase tracking-wide text-[var(--color-ink-faint)]">
-            Product Finder
-          </p>
-          <h1 className="text-3xl font-medium tracking-tight text-[var(--color-ink)] sm:text-4xl">
-            Find the right product.
-          </h1>
-          <p className="max-w-md text-[15px] leading-relaxed text-[var(--color-ink-muted)]">
-          Smarter product searches start here.
-          </p>
+        <p className="text-xs font-medium uppercase tracking-wide text-[var(--color-ink-faint)]">
+          AI Product Finder
+        </p>
+        <h1 className="text-3xl font-medium tracking-tight text-[var(--color-ink)] sm:text-4xl">
+          {seo.home.h1}
+        </h1>
+        <p className="max-w-lg text-[15px] leading-relaxed text-[var(--color-ink-muted)]">
+          {seo.home.intro}
+        </p>
         </div>
 
         <div className="flex flex-col items-center gap-8 pb-8 pt-6 max-sm:pb-32 sm:pb-12">
@@ -99,6 +100,26 @@ export default function Home() {
               <p className="text-sm leading-relaxed text-[var(--color-ink-muted)]">
                 {s.text}
               </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="about-heading" className="mx-auto max-w-4xl px-4 pb-12 sm:px-6">
+        <h2
+          id="about-heading"
+          className="mb-8 text-center text-2xl font-medium tracking-tight text-[var(--color-ink)]"
+        >
+          Why people use Product Finder
+        </h2>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {seo.home.sections.map((s) => (
+            <div
+              key={s.heading}
+              className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5"
+            >
+              <h3 className="mb-1.5 text-base font-medium text-[var(--color-ink)]">{s.heading}</h3>
+              <p className="text-sm leading-relaxed text-[var(--color-ink-muted)]">{s.text}</p>
             </div>
           ))}
         </div>
