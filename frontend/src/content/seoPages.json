@@ -1,0 +1,124 @@
+{
+  "home": {
+    "h1": "Find the right product",
+    "intro": "Describe what you're looking for, let AI discover relevant products, explore intelligent match scores and compare your top picks side by side.",
+    "sections": [
+      {
+        "heading": "Effortless Product Discovery",
+        "text": "Describe what you need in plain English and discover products across multiple online retailers without endless searching."
+      },
+      {
+        "heading": "AI-Powered Recommendations",
+        "text": "Intelligent agents understand your requirements, identify relevant products, and deliver recommendations tailored to your needs."
+      },
+      {
+        "heading": "Transparent Match Scores",
+        "text": "See exactly why products rank higher through detailed match scores based on relevance, budget alignment, pricing, and customer ratings."
+      },
+      {
+        "heading": "Side-by-Side Comparison",
+        "text": "Compare product prices, ratings, retailers, and key details in one place, making it easier to evaluate options and choose the right product."
+      }
+    ]
+  },
+  "pages": [
+    {
+      "slug": "how-it-works",
+      "navLabel": "How it works",
+      "title": "How Product Finder Works – AI Product Search Explained",
+      "description": "See how Product Finder turns a plain-English request into ranked product results: safety check, category detection, live search and a transparent match score.",
+      "h1": "How Product Finder works",
+      "intro": "Product Finder is a small team of AI agents plus a scoring formula you can read. Here is what happens between typing a request and seeing ranked products.",
+      "sections": [
+        {
+          "heading": "1. You describe what you want",
+          "text": "Type a request the way you would say it, for example wireless headphones under $80. There are no filters to set. If your request is too vague, such as something nice, Product Finder asks one short clarifying question instead of guessing."
+        },
+        {
+          "heading": "2. A safety check and category detection",
+          "text": "Each message is screened for prompt-injection attempts first. Then the request is matched to one of five categories: electronics, fashion and apparel, home and kitchen, beauty and personal care, or sports and outdoors. A confidence score decides whether the search can start or a question is needed."
+        },
+        {
+          "heading": "3. Real listings are fetched",
+          "text": "The search agent looks for products on Google Shopping through SerpApi, using the key you provide. Recent results are cached for about ten minutes to keep repeat searches fast. If no shopping key is available, Product Finder shows clearly labelled sample results so you can still try the full flow."
+        },
+        {
+          "heading": "4. Products are ranked with a match score",
+          "text": "Ranking is plain, deterministic code rather than a guess by the AI. Each product is scored on how many words from your request appear in its title, how its price compares with the other results, and whether it is sold by a trusted retailer. A budget in your request removes products that are too expensive or suspiciously cheap."
+        },
+        {
+          "heading": "5. Compare, then buy from the retailer",
+          "text": "Review the top three picks, sort by price or rating, and compare up to four products side by side. Product Finder does not sell anything. When you choose a product, you finish the purchase on the retailer's own site."
+        },
+        {
+          "heading": "Nothing is hidden behind a spinner",
+          "text": "While a search runs you see the real steps the agents take: understanding the request, choosing a category, searching and ranking."
+        }
+      ]
+    },
+    {
+      "slug": "ai-shopping-assistant",
+      "navLabel": "AI shopping assistant",
+      "title": "AI Shopping Assistant: Find and Compare Products Faster | Product Finder",
+      "description": "What an AI shopping assistant does, how it differs from regular product search, and how Product Finder ranks and compares products with a transparent match score.",
+      "h1": "AI shopping assistant: find and compare products faster",
+      "intro": "An AI shopping assistant lets you search by describing what you need instead of typing keywords and adjusting filters. Product Finder is a free example built around one idea: you should be able to see why a product was ranked first.",
+      "sections": [
+        {
+          "heading": "What an AI shopping assistant does",
+          "text": "It reads a plain-English request, works out what kind of product you mean and what your budget is, searches for matching listings and puts the best options in order. The goal is to replace the first hour of tab-hopping with a short list you can review."
+        },
+        {
+          "heading": "Why describing beats filtering",
+          "text": "Filters assume you already know which specifications matter. A sentence such as a quiet blender for smoothies under $100 carries the product type, the priority and the budget in one go, and an assistant can use all three together."
+        },
+        {
+          "heading": "What makes Product Finder different",
+          "text": "The ranking formula is open and explainable, so a high match score has a reason. You bring your own AI provider key, so there is no account and no subscription, and you can choose providers such as Gemini, OpenAI, Anthropic, Groq, OpenRouter, Mistral, DeepSeek and Together AI. You can compare up to four products in one table."
+        },
+        {
+          "heading": "What it does not do",
+          "text": "Product Finder does not sell products and does not guarantee that a price is current. Prices and availability change quickly, so always confirm the final price on the retailer's page before you buy."
+        }
+      ]
+    },
+    {
+      "slug": "how-to-compare-products-online",
+      "navLabel": "Comparison guide",
+      "title": "How to Compare Products Online: A 6-Step Checklist",
+      "description": "A practical checklist for comparing products online: set a budget, list must-haves, read ratings properly, check the seller and compare finalists side by side.",
+      "h1": "How to compare products online: a 6-step checklist",
+      "intro": "Comparing products well takes less time when you do it in a fixed order. Use this checklist for almost any purchase, from headphones to a frying pan.",
+      "sections": [
+        {
+          "heading": "1. Set your budget first",
+          "text": "Decide the most you will pay before you look at any listing. Prices above your limit are distracting, and very low prices often belong to a different, lower-quality class of product."
+        },
+        {
+          "heading": "2. Write down your must-haves",
+          "text": "List two or three things the product must do, such as battery life, size or material. Everything else is a bonus. This stops a long specification sheet from deciding for you."
+        },
+        {
+          "heading": "3. Compare the price with the typical price",
+          "text": "The cheapest option is not always the best value. Look at the middle of the price range for that kind of product, and be careful with prices far below it, which can point to counterfeits, refurbished items or missing accessories."
+        },
+        {
+          "heading": "4. Read ratings together with review counts",
+          "text": "A 4.8 rating from nine reviews tells you less than a 4.5 from two thousand. Check both numbers, then read a few of the lowest reviews to see what actually goes wrong."
+        },
+        {
+          "heading": "5. Check the seller and the delivery",
+          "text": "The same product can come from a trusted retailer or an unknown marketplace seller. Compare delivery time, return policy and the seller name, not only the price."
+        },
+        {
+          "heading": "6. Put your finalists side by side",
+          "text": "Narrow the list to three or four products and compare price, rating, seller and delivery in one place. A comparison table makes trade-offs obvious in a way that switching between tabs does not."
+        },
+        {
+          "heading": "Let Product Finder do the first pass",
+          "text": "Product Finder helps with several of these steps: it reads a budget from your request, ranks results with a match score, shows ratings and retailers, and lets you compare up to four products side by side. Try it with a request such as a non-stick frying pan under $40."
+        }
+      ]
+    }
+  ]
+}
