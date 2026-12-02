@@ -25,8 +25,9 @@ from guardrails import build_guardrail_agent
 from models import build_model, known_no_tool_support
 from schema import ClassifiedQuery, ScoredProduct
 from services.llm_config import LLMConfig
-from services.request_context import serpapi_key_var
+from services.request_context import budget_cap_var, serpapi_key_var
 from tools.classify import classify_query_raw
+from tools.scoring import extract_budget
 
 logger = logging.getLogger("product_finder")
 
@@ -135,8 +136,8 @@ async def stream_search(
 ) -> AsyncGenerator[dict[str, Any], None]:
     query = query.strip()[:MAX_QUERY_CHARS]
 
-    # Make the SerpApi key visible to the search tools for THIS request only.
     serpapi_key_var.set(serpapi_key)
+    budget_cap_var.set(extract_budget(query))
 
     classification: ClassifiedQuery | None = None
     products_found = 0
