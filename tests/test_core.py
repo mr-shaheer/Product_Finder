@@ -3,12 +3,13 @@ from fastapi.testclient import TestClient
 
 from api.app import app
 from providers import PROVIDERS, get_provider, litellm_model_name
+from schema import Product, ProductCategory
 from services.cache import check_cache, set_cache
 from services.fetch_layer import fetch_products
 from services.llm_config import LLMConfigError, resolve_llm_config
-from services.request_context import serpapi_key_var
+from services.request_context import budget_cap_var, serpapi_key_var
 from tools.classify import classify_query_raw
-from tools.scoring import extract_budget
+from tools.scoring import extract_budget, filter_by_budget, score_products
 
 client = TestClient(app)
 
@@ -16,12 +17,84 @@ client = TestClient(app)
 def test_extract_budget():
     assert extract_budget("wireless headphones under $80") == 80.0
     assert extract_budget("laptop up to 1200") == 1200.0
+    assert extract_budget("laptop under $1,200") == 1200.0
+    assert extract_budget("macbook budget of $500") == 500.0
+    assert extract_budget("headphones $200 or less") == 200.0
+    assert extract_budget("a gift for 150 dollars") == 150.0
+    assert extract_budget("under $1000, actually under $500") == 500.0
     assert extract_budget("just a plain query") is None
 
 
 def test_classify_confident_and_unsure():
     assert classify_query_raw("wireless headphones").confidence >= 0.65
     assert classify_query_raw("something nice").confidence < 0.65
+
+
+def test_classify_brand_names():
+    result = classify_query_raw("i need apple macbook under $500")
+    assert result.category == ProductCategory.Electronics
+    assert result.confidence >= 0.65
+    assert classify_query_raw("iphone 15").category == ProductCategory.Electronics
+    assert classify_query_raw("nike shoes").category == ProductCategory.Fashion_Apparel
+    assert classify_query_raw("air fryer").category == ProductCategory.Home_Kitchen
+    assert classify_query_raw("hair dryer").category == ProductCategory.Beauty_Personal_Care
+    # Multi-word phrases should outweigh a single brand word.
+    assert classify_query_raw("dyson hair dryer").category == ProductCategory.Beauty_Personal_Care
+    assert classify_query_raw("apple watch").category == ProductCategory.Electronics
+    assert classify_query_raw("running shoes").category == ProductCategory.Sports_Outdoors
+
+
+def test_classify_uses_word_boundaries():
+    # "watch" inside "watching" must not push this into Fashion_Apparel.
+    assert classify_query_raw("watching tv").category == ProductCategory.Electronics
+    # "pan" inside "japanese" must not push this into Home_Kitchen.
+    assert classify_query_raw("japanese recipes").confidence < 0.65
+
+
+def test_budget_filter_never_returns_over_budget_products():
+    def product(pid: str, price: float) -> Product:
+        return Product(
+            id=pid, title=f"MacBook {pid}", price=price, url="https://example.com",
+            source="fallback", category=ProductCategory.Electronics,
+        )
+
+    expensive = [product("1", 999.0), product("2", 1200.0)]
+    assert filter_by_budget(expensive, 500.0) == []
+
+    mixed = expensive + [product("3", 450.0)]
+    assert [p.id for p in filter_by_budget(mixed, 500.0)] == ["3"]
+
+
+def test_macbook_under_500_returns_no_over_budget_products(monkeypatch):
+    fake = [
+        {"id": "m1", "title": "Apple MacBook Air M2", "price": 799.0, "url": "https://example.com/1", "source": "amazon.com"},
+        {"id": "m2", "title": "Apple MacBook Pro 14", "price": 1299.0, "url": "https://example.com/2", "source": "bestbuy.com"},
+    ]
+    monkeypatch.setattr("tools.scoring.fetch_products", lambda category, query: fake)
+    budget_cap_var.set(500.0)
+    try:
+        assert score_products(ProductCategory.Electronics, "apple macbook") == []
+
+        fake.append({"id": "m3", "title": "Apple MacBook Air (refurbished)", "price": 450.0, "url": "https://example.com/3", "source": "amazon.com"})
+        results = score_products(ProductCategory.Electronics, "apple macbook")
+        assert [r.product.id for r in results] == ["m3"]
+    finally:
+        budget_cap_var.set(None)
+
+
+def test_scoring_enforces_budget_from_request_context():
+    serpapi_key_var.set(None)
+    try:
+        budget_cap_var.set(20.0)
+        assert score_products(ProductCategory.Electronics, "macbook") == []
+
+        budget_cap_var.set(500.0)
+        assert score_products(ProductCategory.Electronics, "macbook")
+
+        # A wrong model-supplied cap must not override the runtime-parsed budget.
+        assert score_products(ProductCategory.Electronics, "macbook", budget_cap=20.0)
+    finally:
+        budget_cap_var.set(None)
 
 
 def test_no_serpapi_key_uses_sample_data_and_does_not_cache():
