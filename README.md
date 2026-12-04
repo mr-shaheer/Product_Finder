@@ -1,17 +1,3 @@
-<!--
-╔══════════════════════════════════════════════════════════════════════╗
-║  ✏️  FILL-IN CHECKLIST (delete this comment block when done)         ║
-║                                                                      ║
-║  1. Search this file for  your-app.vercel.app   → your live frontend ║
-║  2. Search this file for  your-api.vercel.app   → your live backend  ║
-║  3. Search this file for  YOUR_VIDEO_ID         → your YouTube ID    ║
-║     (or use the "upload straight to GitHub" option in the Demo       ║
-║      section; instructions are in the comment there)                 ║
-║  4. Optional: add screenshots to docs/screenshots/ and uncomment     ║
-║     the gallery in the Demo section                                  ║
-╚══════════════════════════════════════════════════════════════════════╝
--->
-
 <a id="top"></a>
 
 <div align="center">
