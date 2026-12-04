@@ -49,28 +49,6 @@
 
 ---
 
-## 👀 At a Glance
-
-> **Type what you want to buy, in plain English. A small team of AI agents classifies it, searches real listings, and ranks them with a scoring formula you can actually read.**
-
-<table>
-<tr>
-<td align="center" width="25%"><h3>🤖 2</h3><sub>cooperating agents<br/>+ 1 guardrail agent</sub></td>
-<td align="center" width="25%"><h3>🔌 9</h3><sub>LLM providers<br/>via LiteLLM</sub></td>
-<td align="center" width="25%"><h3>🏷️ 5</h3><sub>product categories<br/>auto-detected</sub></td>
-<td align="center" width="25%"><h3>⚡ SSE</h3><sub>real-time agent steps,<br/>no fake spinners</sub></td>
-</tr>
-</table>
-
-```text
- "wireless headphones under $80"
-        │
-        ▼
- 🛡️ Guardrail ─▶ 🧭 Classify ─▶ 🔎 Search (cache → SerpApi → fallback) ─▶ 📊 Score ─▶ ✅ Ranked results
-```
-
----
-
 ## 🌐 Live Demo
 
 <div align="center">
@@ -469,12 +447,10 @@ cd Product_Finder
 ```
 
 ```bash
-# Backend (recommended)
 uv sync
 ```
 
 ```bash
-# …or with pip
 pip install -e .
 ```
 
@@ -511,7 +487,7 @@ npm install
 npm run dev
 ```
 
-Open **<http://localhost:5173>**, click the **🔑 key icon**, paste your key, and search.
+Open **<http://localhost:5173>**, click the **🔑 key icon**, paste your key and search.
 
 > ⚠️ **Don't skip the `.env` line.** If `VITE_API_BASE_URL` is unset, the frontend falls back to the hosted production API instead of your local server.
 
@@ -893,6 +869,8 @@ Contributions, issues and feature requests are welcome. Check the [issues page](
 
    ```bash
    git commit -m "Add my feature"
+   ```
+   ```bash
    git push origin feature/my-feature
    ```
 
