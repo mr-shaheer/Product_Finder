@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   CheckCircle2,
   ExternalLink,
@@ -14,7 +14,7 @@ import { useApiKeys } from "../context/ApiKeyContext";
 import { validateKeys, type KeyCheck } from "../api/productFinderApi";
 import { PROVIDERS, getProvider, type ProviderId } from "../lib/providers";
 import { Button } from "./Button";
-import { Dropdown, ComboBox } from "./Dropdown";
+import { Dropdown } from "./Dropdown";
 
 const FIELD_SHELL =
   "flex items-center rounded-[28px] border border-[var(--color-border)] bg-white px-4 py-1.5 shadow-[var(--shadow-float)] transition-colors focus-within:border-[var(--color-accent)] sm:px-5";
@@ -119,52 +119,13 @@ function KeyField({
   );
 }
 
-function TextField({
-  id, label, hint, placeholder, value, onChange, listId, children,
-}: {
-  id: string;
-  label: string;
-  hint: string;
-  placeholder: string;
-  value: string;
-  onChange: (v: string) => void;
-  listId?: string;
-  children?: React.ReactNode;
-}) {
-  return (
-    <div>
-      <FieldHeader id={id} label={label} hint={hint} />
-      <div className={FIELD_SHELL}>
-        <input
-          id={id}
-          type="text"
-          list={listId}
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          placeholder={placeholder}
-          autoComplete="off"
-          spellCheck={false}
-          className={INPUT_CLASS}
-        />
-      </div>
-      {children}
-    </div>
-  );
-}
+
 
 function ApiKeyModalContent() {
-  const { keys, saveKeys, saveModel, closeKeyModal } = useApiKeys();
+  const { keys, saveKeys, closeKeyModal } = useApiKeys();
   const [provider, setProvider] = useState<ProviderId>(keys.provider);
-  const [model, setModel] = useState(keys.model);
-  const [baseUrl, setBaseUrl] = useState(keys.baseUrl);
   const [llmKeys, setLlmKeys] = useState(keys.llmKeys);
   const [serpapi, setSerpapi] = useState(keys.serpapi);
-
-  // Closing must not discard a cleared model: blank = provider default.
-  const closeAndKeepModel = useCallback(() => {
-    if (provider === keys.provider) saveModel(model);
-    closeKeyModal();
-  }, [provider, keys.provider, model, saveModel, closeKeyModal]);
 
   const [testing, setTesting] = useState(false);
   const [checks, setChecks] = useState<{
@@ -174,24 +135,22 @@ function ApiKeyModalContent() {
   const [testError, setTestError] = useState<string | null>(null);
 
   const info = getProvider(provider);
-  const isCustom = provider === "custom";
   const llmKey = llmKeys[provider] ?? "";
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") closeAndKeepModel();
+      if (e.key === "Escape") closeKeyModal();
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [closeAndKeepModel]);
+  }, [closeKeyModal]);
 
   function currentSettings() {
-    return { provider, model, baseUrl, llmKeys, serpapi };
+    return { provider, llmKeys, serpapi };
   }
 
   function handleProviderChange(next: ProviderId) {
     setProvider(next);
-    setModel("");     // go back to the new provider's default model
     setChecks(null);
     setTestError(null);
   }
@@ -215,7 +174,7 @@ function ApiKeyModalContent() {
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
-      onClick={closeAndKeepModel}
+      onClick={closeKeyModal}
       role="presentation"
     >
       <div
@@ -231,11 +190,11 @@ function ApiKeyModalContent() {
               <KeyRound className="h-4 w-4" />
             </span>
             <h2 id="api-key-title" className="text-lg font-medium text-[var(--color-ink)]">
-              Your AI model &amp; keys
+              Your AI provider &amp; keys
             </h2>
           </div>
           <button
-            onClick={closeAndKeepModel}
+            onClick={closeKeyModal}
             aria-label="Close"
             className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--color-ink-faint)] hover:bg-[var(--color-surface)] hover:text-[var(--color-ink)]"
           >
@@ -255,36 +214,10 @@ function ApiKeyModalContent() {
                 onChange={(v) => handleProviderChange(v as ProviderId)}
                 options={PROVIDERS.map((p) => ({ value: p.id, label: p.label }))}
               />
-            </div>
-
-            <div>
-              <FieldHeader
-                id="llm-model"
-                label="Model"
-                hint={isCustom ? "Required to search" : "Optional, blank = default"}
-              />
-              <ComboBox
-                id="llm-model"
-                value={model}
-                onChange={setModel}
-                suggestions={info.models}
-                placeholder={info.defaultModel || "e.g. llama-3.1-70b"}
-              />
-              <p className="mt-4 text-xs text-[var(--color-ink-faint)]">
-                Pick a suggestion or type any model name. It must support tool calling.
+              <p className="mt-3 text-xs text-[var(--color-ink-faint)]">
+                Fixed model: <span className="font-medium text-[var(--color-ink-muted)]">{info.model}</span>
               </p>
             </div>
-
-            {isCustom && (
-              <TextField
-                id="llm-base-url"
-                label="Base URL"
-                hint="Required to search, https only"
-                placeholder="https://your-server.example.com/v1"
-                value={baseUrl}
-                onChange={setBaseUrl}
-              />
-            )}
 
             <KeyField
               id="llm-key"

@@ -1,13 +1,12 @@
 export type ProviderId =
   | "gemini"
-  | "openai"
-  | "anthropic"
   | "groq"
   | "openrouter"
-  | "mistral"
   | "deepseek"
+  | "mistral"
   | "together"
-  | "custom";
+  | "openai"
+  | "anthropic";
 
 export interface ProviderInfo {
   id: ProviderId;
@@ -15,8 +14,7 @@ export interface ProviderInfo {
   keyPlaceholder: string;
   keyUrl: string;
   keyLinkText: string;
-  defaultModel: string;
-  models: string[];
+  model: string; // fixed backend model
 }
 
 export const PROVIDERS: ProviderInfo[] = [
@@ -26,26 +24,7 @@ export const PROVIDERS: ProviderInfo[] = [
     keyPlaceholder: "AIza...",
     keyUrl: "https://aistudio.google.com/apikey",
     keyLinkText: "Get a free Gemini key",
-    defaultModel: "gemini-3.5-flash-lite",
-    models: ["gemini-3.6-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite"],
-  },
-  {
-    id: "openai",
-    label: "OpenAI",
-    keyPlaceholder: "sk-...",
-    keyUrl: "https://platform.openai.com/api-keys",
-    keyLinkText: "Get an OpenAI key",
-    defaultModel: "gpt-4o-mini",
-    models: ["gpt-4o-mini", "gpt-4.1-mini", "gpt-4o"],
-  },
-  {
-    id: "anthropic",
-    label: "Anthropic",
-    keyPlaceholder: "sk-ant-...",
-    keyUrl: "https://console.anthropic.com/settings/keys",
-    keyLinkText: "Get an Anthropic key",
-    defaultModel: "claude-haiku-4-5",
-    models: ["claude-haiku-4-5", "claude-sonnet-4-5"],
+    model: "gemini-3.5-flash-lite",
   },
   {
     id: "groq",
@@ -53,8 +32,7 @@ export const PROVIDERS: ProviderInfo[] = [
     keyPlaceholder: "gsk_...",
     keyUrl: "https://console.groq.com/keys",
     keyLinkText: "Get a Groq key",
-    defaultModel: "llama-3.3-70b-versatile",
-    models: ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"],
+    model: "qwen-3.8-27b",
   },
   {
     id: "openrouter",
@@ -62,17 +40,7 @@ export const PROVIDERS: ProviderInfo[] = [
     keyPlaceholder: "sk-or-...",
     keyUrl: "https://openrouter.ai/keys",
     keyLinkText: "Get an OpenRouter key",
-    defaultModel: "openai/gpt-4o-mini",
-    models: ["openai/gpt-4o-mini", "anthropic/claude-haiku-4-5", "google/gemini-2.5-flash"],
-  },
-  {
-    id: "mistral",
-    label: "Mistral",
-    keyPlaceholder: "Paste your Mistral key",
-    keyUrl: "https://console.mistral.ai/api-keys",
-    keyLinkText: "Get a Mistral key",
-    defaultModel: "mistral-small-latest",
-    models: ["mistral-small-latest", "mistral-large-latest"],
+    model: "nvidia/nemotron-3-ultra-550b:free",
   },
   {
     id: "deepseek",
@@ -80,8 +48,15 @@ export const PROVIDERS: ProviderInfo[] = [
     keyPlaceholder: "sk-...",
     keyUrl: "https://platform.deepseek.com/api_keys",
     keyLinkText: "Get a DeepSeek key",
-    defaultModel: "deepseek-chat",
-    models: ["deepseek-chat"],
+    model: "deepseek-v4.1-flash",
+  },
+  {
+    id: "mistral",
+    label: "Mistral",
+    keyPlaceholder: "Paste your Mistral key",
+    keyUrl: "https://console.mistral.ai/api-keys",
+    keyLinkText: "Get a Mistral key",
+    model: "mistral-large-4",
   },
   {
     id: "together",
@@ -89,17 +64,23 @@ export const PROVIDERS: ProviderInfo[] = [
     keyPlaceholder: "Paste your Together key",
     keyUrl: "https://api.together.ai/settings/api-keys",
     keyLinkText: "Get a Together key",
-    defaultModel: "meta-llama/Llama-3.3-70B-Instruct-Turbo",
-    models: ["meta-llama/Llama-3.3-70B-Instruct-Turbo"],
+    model: "meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8",
   },
   {
-    id: "custom",
-    label: "Custom (OpenAI-compatible)",
-    keyPlaceholder: "Paste your API key",
-    keyUrl: "",
-    keyLinkText: "",
-    defaultModel: "",
-    models: [],
+    id: "openai",
+    label: "OpenAI",
+    keyPlaceholder: "sk-...",
+    keyUrl: "https://platform.openai.com/api-keys",
+    keyLinkText: "Get an OpenAI key",
+    model: "gpt-5.2-mini",
+  },
+  {
+    id: "anthropic",
+    label: "Anthropic",
+    keyPlaceholder: "sk-ant-...",
+    keyUrl: "https://console.anthropic.com/settings/keys",
+    keyLinkText: "Get an Anthropic key",
+    model: "claude-4.5-haiku",
   },
 ];
 

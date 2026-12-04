@@ -31,8 +31,6 @@ function keyHeaders(keys: ApiKeys): Record<string, string> {
   if (llmKey) {
     headers["X-LLM-Provider"] = keys.provider;
     headers["X-LLM-Key"] = llmKey;
-    if (keys.model) headers["X-LLM-Model"] = keys.model;
-    if (keys.provider === "custom" && keys.baseUrl) headers["X-LLM-Base-Url"] = keys.baseUrl;
   }
   if (keys.serpapi) headers["X-Serpapi-Key"] = keys.serpapi;
   return headers;
