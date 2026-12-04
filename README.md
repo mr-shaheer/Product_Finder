@@ -174,7 +174,7 @@ It ships with **two interfaces over one shared agent runtime**:
 <td width="50%" valign="top">
 
 ### 🔌 Platform
-- **9 LLM providers** through LiteLLM: Gemini, OpenAI, Anthropic, Groq, OpenRouter, Mistral, DeepSeek, Together AI, or any OpenAI-compatible endpoint
+- **8 LLM providers** through LiteLLM with a fixed backend model per provider: Gemini, OpenAI, Anthropic, Groq, OpenRouter, DeepSeek, Mistral, Together AI
 - **Live product data** from SerpApi's Google Shopping engine
 - **Resilient fetch pipeline**: cache → live API → sample catalog, so there's always an answer
 - **Per-IP rate limiting** (default 20 requests / minute, configurable)
@@ -384,26 +384,24 @@ flowchart LR
 |-----------|-------------------|
 | 🔑 Keys are stored **only in your browser** | `localStorage`; falls back to memory if storage is blocked |
 | 🚫 Keys are **never stored or logged** on the server | Read from headers per request; error logs redact the key |
-| 📬 Keys travel in **headers**, not URLs or bodies | `X-LLM-Provider`, `X-LLM-Key`, `X-LLM-Model`, `X-LLM-Base-Url`, `X-Serpapi-Key` |
-| 🧱 **No SSRF** through custom endpoints | https only · no embedded credentials · DNS-resolved IP must not be private, loopback, link-local, reserved, multicast or unspecified |
-| 🧭 **No backend hopping** | A base URL is ignored for every provider except `custom`; model names are prefixed with the chosen provider so users can't reach another LiteLLM backend |
+| 📬 Keys travel in **headers**, not URLs or bodies | `X-LLM-Provider`, `X-LLM-Key`, `X-Serpapi-Key` |
+| 🧭 **Fixed backend models** | Users choose a provider and key only; the backend selects the configured model for that provider and ignores user-supplied model/base URL values |
 | ⏱️ **Abuse limits** | Per-IP rate limiting on search and key validation |
 
 ### 🧩 Supported LLM providers
 
-Pick any model that supports **tool calling**. Leave the model blank to use the provider default.
+Select a provider and add your API key. The backend uses a fixed model for each provider.
 
-| Provider | Default model | Key from |
-|----------|---------------|----------|
+| Provider | Fixed backend model | Key from |
+|----------|---------------------|----------|
 | 🟣 **Google Gemini** | `gemini-3.5-flash-lite` | [aistudio.google.com](https://aistudio.google.com/apikey) |
-| 🟢 **OpenAI** | `gpt-4o-mini` | [platform.openai.com](https://platform.openai.com/api-keys) |
-| 🟠 **Anthropic** | `claude-haiku-4-5` | [console.anthropic.com](https://console.anthropic.com/settings/keys) |
-| ⚡ **Groq** | `llama-3.3-70b-versatile` | [console.groq.com](https://console.groq.com/keys) |
-| 🔀 **OpenRouter** | `openai/gpt-4o-mini` | [openrouter.ai](https://openrouter.ai/keys) |
-| 🌬️ **Mistral** | `mistral-small-latest` | [console.mistral.ai](https://console.mistral.ai/api-keys) |
-| 🐋 **DeepSeek** | `deepseek-chat` | [platform.deepseek.com](https://platform.deepseek.com/api_keys) |
-| 🤝 **Together AI** | `meta-llama/Llama-3.3-70B-Instruct-Turbo` | [api.together.ai](https://api.together.ai/settings/api-keys) |
-| 🛠️ **Custom** | *(you choose)* | Any OpenAI-compatible server over **https** (needs a model name and base URL) |
+| 🟢 **OpenAI** | `gpt-5.2-mini` | [platform.openai.com](https://platform.openai.com/api-keys) |
+| 🟠 **Anthropic** | `claude-4.5-haiku` | [console.anthropic.com](https://console.anthropic.com/settings/keys) |
+| ⚡ **Groq** | `qwen-3.8-27b` | [console.groq.com](https://console.groq.com/keys) |
+| 🔀 **OpenRouter** | `nvidia/nemotron-3-ultra-550b:free` | [openrouter.ai](https://openrouter.ai/keys) |
+| 🐋 **DeepSeek** | `deepseek-v4.1-flash` | [platform.deepseek.com](https://platform.deepseek.com/api_keys) |
+| 🌬️ **Mistral** | `mistral-large-4` | [console.mistral.ai](https://console.mistral.ai/api-keys) |
+| 🤝 **Together AI** | `meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8` | [api.together.ai](https://api.together.ai/settings/api-keys) |
 
 > 🛒 **SerpApi is optional.** With a key you get real Google Shopping listings. Without it, the app returns a clearly-labelled **sample catalog** (2 items per category) so the whole flow still works.
 
@@ -533,12 +531,10 @@ cp .env.example .env
 ```
 
 # --- LLM (pick ONE provider) ---
-# Providers: gemini, openai, anthropic, groq, openrouter, mistral, deepseek, together, custom
+# Providers: gemini, openai, anthropic, groq, openrouter, deepseek, mistral, together
+# Model is fixed per provider in the backend.
 LLM_PROVIDER=gemini
-LLM_MODEL=gemini-3.5-flash-lite
 LLM_API_KEY=your_provider_key_here
-# Only for LLM_PROVIDER=custom (OpenAI-compatible server, https only):
-# LLM_BASE_URL=https://your-server.example.com/v1
 
 # Shortcut for Gemini-only setups:
 # GEMINI_API_KEY=your_gemini_key_here
@@ -623,10 +619,10 @@ curl -X POST http://localhost:8000/api/keys/validate \
 
 | Header | Required | Purpose |
 |--------|:--------:|---------|
-| `X-LLM-Provider` | no | One of the 9 provider ids (default `gemini`) |
+| `X-LLM-Provider` | no | One of the supported provider ids (default `gemini`) |
 | `X-LLM-Key` | **yes** | Your provider API key |
-| `X-LLM-Model` | no | Model name; blank means provider default (required for `custom`) |
-| `X-LLM-Base-Url` | `custom` only | https endpoint of your OpenAI-compatible server |
+| `X-LLM-Model` | no | Legacy/ignored in fixed-model mode; backend selects the provider model |
+| `X-LLM-Base-Url` | no | Legacy/ignored in fixed-model mode |
 | `X-Serpapi-Key` | no | Enables live Google Shopping results |
 | `X-Gemini-Key` | no | *Legacy* single-key header, still accepted |
 
@@ -663,9 +659,9 @@ Each event is sent as `data: {json}\n\n`.
 |--------|---------|--------------------|
 | `missing_key` | No API key supplied | Opens the key modal |
 | `invalid_key` | Provider rejected the key | Opens the key modal |
-| `invalid_config` | Unknown provider, bad model name, or bad custom URL | Opens the key modal |
-| `model_not_found` | Provider has no such model | Opens the key modal |
-| `unsupported_model` | Model can't do tool calling | Opens the key modal |
+| `invalid_config` | Unknown/invalid provider configuration | Opens the key modal |
+| `model_not_found` | Configured backend model unavailable on provider | Opens the key modal |
+| `unsupported_model` | Configured backend model can't run this search | Opens the key modal |
 | `rate_limited` | Per-IP limit or the provider's own limit | Error state with retry |
 | `provider_error` | Provider unreachable or timed out | Error state with retry |
 | `max_turns` | Search exceeded 8 agent turns | Error state, rephrase |
@@ -800,7 +796,7 @@ The suite in [`tests/test_core.py`](tests/test_core.py) covers:
 
 <br/>
 
-That's by design when the backend reports `missing_key`, `invalid_key`, `invalid_config`, `model_not_found` or `unsupported_model`. Open the modal, press the validate button, and fix what it reports (usually a typo in the key or a model without tool-calling support).
+That's by design when the backend reports `missing_key`, `invalid_key`, `invalid_config`, `model_not_found` or `unsupported_model`. Open the modal, check the key/provider, and try another provider if the configured backend model is unavailable.
 
 </details>
 
@@ -845,7 +841,7 @@ A run exceeded the maximum of **8 agent turns**. Rephrase the query or try a mor
 
 <br/>
 
-Product Finder needs **tool calling**. Models that LiteLLM knows lack it are rejected up front with `unsupported_model`. Unknown or brand-new models are allowed to try. If one fails, pick a model from the provider's suggestions list.
+Product Finder needs **tool calling**. Models are fixed per provider in the backend; if a configured provider model is unavailable or unsupported, try another provider.
 
 </details>
 
