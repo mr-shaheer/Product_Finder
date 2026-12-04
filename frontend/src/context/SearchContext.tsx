@@ -79,6 +79,7 @@ export function SearchProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<SearchState>(initialState);
   const navigate = useNavigate();
   const abortRef = useRef<AbortController | null>(null);
+  const requestQueryRef = useRef("");
   const { keys, hasLlmKey, openKeyModal } = useApiKeys();
 
   const runSearch = useCallback(
@@ -91,8 +92,12 @@ export function SearchProvider({ children }: { children: ReactNode }) {
         return;
       }
 
-      const fullQuery =
-        opts?.isClarifyReply && state.query ? `${state.query} ${trimmed}` : trimmed;
+      const isClarifyReply = Boolean(opts?.isClarifyReply);
+      const baseQuery = requestQueryRef.current || state.query
+      const requestQuery =
+        isClarifyReply && baseQuery ? `${baseQuery} ${trimmed}` : trimmed;
+      const displayQuery = isClarifyReply && state.query ? state.query : trimmed;
+      requestQueryRef.current = requestQuery;
 
       abortRef.current?.abort();
       const controller = new AbortController();
@@ -101,7 +106,7 @@ export function SearchProvider({ children }: { children: ReactNode }) {
       setState((prev) => ({
         ...prev,
         status: "loading",
-        query: fullQuery,
+        query: displayQuery,
         events: [],
         message: null,
         errorMessage: null,
@@ -115,7 +120,7 @@ export function SearchProvider({ children }: { children: ReactNode }) {
       try {
         await searchProducts(
           state.sessionId,
-          fullQuery,
+          requestQuery,
           keys,
           (event) => {
             if (event.type === "error" && event.code && KEY_MODAL_ERROR_CODES.has(event.code)) {
@@ -129,7 +134,7 @@ export function SearchProvider({ children }: { children: ReactNode }) {
                 if (event.handed_off) {
                   saveSearchHistory({
                     id: crypto.randomUUID(),
-                    query: fullQuery,
+                    query: displayQuery,
                     timestamp: Date.now(),
                     classification: event.classification,
                     products: event.products,
@@ -180,6 +185,7 @@ export function SearchProvider({ children }: { children: ReactNode }) {
   const restoreSearch = useCallback(
     (search: SearchHistoryItem) => {
       abortRef.current?.abort();
+      requestQueryRef.current = "";
 
       setState((prev) => ({
         ...prev,
@@ -202,6 +208,7 @@ export function SearchProvider({ children }: { children: ReactNode }) {
 
   const startNewSearch = useCallback(() => {
     abortRef.current?.abort();
+    requestQueryRef.current = "";
     const newId = resetSessionId();
     void apiResetSession(newId);
     setState({ ...initialState(), sessionId: newId });
