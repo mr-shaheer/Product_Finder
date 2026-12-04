@@ -59,18 +59,12 @@
 
 </div>
 
-| | Link | What it is |
-|---|------|------------|
-| 🖥️ **Web app** | [`your-app.vercel.app`](https://your-app.vercel.app) | The React frontend |
-| ⚙️ **API** | [`your-api.vercel.app`](https://your-api.vercel.app/api/health) | The FastAPI backend (health check endpoint) |
-| 📚 **API docs** | [`your-api.vercel.app/docs`](https://your-api.vercel.app/docs) | Auto-generated interactive Swagger UI |
-
 <details>
 <summary><b>🧪 Try it in 30 seconds (click to expand)</b></summary>
 
 <br/>
 
-1. Open the **[live app](https://your-app.vercel.app)**.
+1. Open the **[live app](https://productfinder-ai.vercel.app/)**.
 2. Click the **🔑 key icon** (top right) and paste a free [Gemini key](https://aistudio.google.com/apikey) (or any [supported provider](#-supported-llm-providers)).
 3. *(Optional)* Add a [SerpApi key](https://serpapi.com/) for **real** Google Shopping listings. Without it you'll see clearly-labelled **sample results**.
 4. Click a suggestion chip, or type something like **`wireless headphones under $80`**.
@@ -897,7 +891,7 @@ Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for details.
 ### ⭐ If Product Finder helped or inspired you, a star goes a long way!
 
 [![Star on GitHub](https://img.shields.io/badge/⭐_Star_this_repo-3346E0?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mr-shaheer/Product_Finder)
-[![Live Demo](https://img.shields.io/badge/🚀_Try_the_live_demo-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://your-app.vercel.app)
+[![Live Demo](https://img.shields.io/badge/🚀_Try_the_live_demo-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://productfinder-ai.vercel.app/)
 
 <br/>
 
