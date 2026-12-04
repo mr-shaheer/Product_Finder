@@ -126,26 +126,18 @@ def test_validate_without_keys_returns_nulls():
 
 # ---- multi-provider config ------------------------------------------------
 
-@pytest.mark.parametrize("provider_id", [pid for pid in PROVIDERS if pid != "custom"])
-def test_model_name_prefixing_for_every_provider(provider_id):
+@pytest.mark.parametrize("provider_id", list(PROVIDERS))
+def test_fixed_model_used_for_every_provider(provider_id):
     p = get_provider(provider_id)
-    # No model chosen -> that provider's default, with its routing prefix.
-    assert litellm_model_name(provider_id, "") == f"{p.prefix}{p.default_model}"
-    # Any model the user picks (listed or typed in) is used as-is under the prefix.
-    for model in (*p.models, "some-user-typed-model"):
-        expected = model if model.startswith(p.prefix) else f"{p.prefix}{model}"
-        assert litellm_model_name(provider_id, model) == expected
+    expected = p.model if p.model.startswith(p.prefix) else f"{p.prefix}{p.model}"
+    assert litellm_model_name(provider_id, "") == expected
+    assert litellm_model_name(provider_id, "some-user-typed-model") == expected
 
 
-def test_user_chosen_model_reaches_llm_config():
+def test_user_model_is_ignored_in_llm_config():
     cfg = resolve_llm_config("openai", "gpt-4o", "k", None)
-    assert cfg.model == "gpt-4o"
-    assert cfg.litellm_model == "openai/gpt-4o"
-
-
-def test_cannot_hop_to_another_litellm_backend():
-    # A user can't use another backend's prefix to reach server-side credentials.
-    assert litellm_model_name("openai", "bedrock/foo") == "openai/bedrock/foo"
+    assert cfg.model == get_provider("openai").model
+    assert cfg.litellm_model == f"openai/{get_provider('openai').model}"
 
 
 def test_legacy_gemini_header_still_works():
@@ -164,20 +156,7 @@ def test_unknown_provider_rejected():
         resolve_llm_config("nope", None, "k", None)
 
 
-def test_custom_provider_needs_model_and_url():
-    with pytest.raises(LLMConfigError):
-        resolve_llm_config("custom", "m", "k", None)
-    with pytest.raises(LLMConfigError):
-        resolve_llm_config("custom", "", "k", "https://api.example.com/v1")
-
-
-def test_custom_base_url_blocks_private_and_http():
-    with pytest.raises(LLMConfigError):
-        resolve_llm_config("custom", "m", "k", "https://127.0.0.1/v1")
-    with pytest.raises(LLMConfigError):
-        resolve_llm_config("custom", "m", "k", "http://example.com/v1")
-
-
-def test_base_url_ignored_for_normal_providers():
-    cfg = resolve_llm_config("openai", None, "k", "https://evil.example.com")
+def test_base_url_and_model_are_ignored_for_fixed_providers():
+    cfg = resolve_llm_config("openai", "user-picked", "k", "https://evil.example.com")
+    assert cfg.model == get_provider("openai").model
     assert cfg.base_url is None
