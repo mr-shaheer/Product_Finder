@@ -214,9 +214,6 @@ function ApiKeyModalContent() {
                 onChange={(v) => handleProviderChange(v as ProviderId)}
                 options={PROVIDERS.map((p) => ({ value: p.id, label: p.label }))}
               />
-              <p className="mt-3 text-xs text-[var(--color-ink-faint)]">
-                Fixed model: <span className="font-medium text-[var(--color-ink-muted)]">{info.model}</span>
-              </p>
             </div>
 
             <KeyField
