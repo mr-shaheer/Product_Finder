@@ -83,7 +83,7 @@ def _friendly_error(exc: Exception, llm: LLMConfig) -> dict[str, Any]:
         return {
             "type": "error",
             "code": "model_not_found",
-            "message": f"{label} has no model called '{llm.model or 'default'}'. Check the model name in the key settings.",
+            "message": f"The configured {label} model is unavailable right now. Try another provider or try again later.",
         }
     if isinstance(exc, (RateLimitError, litellm.RateLimitError)):
         return {
@@ -102,7 +102,7 @@ def _friendly_error(exc: Exception, llm: LLMConfig) -> dict[str, Any]:
         return {
             "type": "error",
             "code": "unsupported_model",
-            "message": f"The model '{llm.model or 'default'}' on {label} couldn't run the search (it may not support tool calling). Try a different model.",
+            "message": f"The configured {label} model couldn't run this search. Try another provider or try again later.",
         }
     return {
         "type": "error",
@@ -148,7 +148,7 @@ async def stream_search(
         yield {
             "type": "error",
             "code": "unsupported_model",
-            "message": f"'{llm.model or 'The default model'}' on {llm.provider_label} doesn't support tool calling, which Product Finder needs. Pick another model.",
+            "message": f"The configured model on {llm.provider_label} doesn't support tool calling, which Product Finder needs. Try another provider.",
         }
         return
 
@@ -163,7 +163,6 @@ async def stream_search(
             yield {"type": "blocked", "message": "This request can't be processed."}
             return
 
-        # Every request is independent: classify, then start at the right agent.
         classification = classify_query_raw(query)
         if classification.confidence >= CONFIDENCE_THRESHOLD:
             starting_agent = recommender
