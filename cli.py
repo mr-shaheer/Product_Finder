@@ -45,7 +45,7 @@ def print_scored_products(scored: list[ScoredProduct]) -> None:
 
 
 def load_llm_from_env():
-    """LLM_PROVIDER / LLM_MODEL / LLM_API_KEY / LLM_BASE_URL (GEMINI_API_KEY still works)."""
+    """LLM_PROVIDER / LLM_API_KEY (LLM_MODEL/LLM_BASE_URL ignored; GEMINI_API_KEY still works)."""
     return resolve_llm_config(
         os.environ.get("LLM_PROVIDER"),
         os.environ.get("LLM_MODEL"),
@@ -59,10 +59,10 @@ async def main():
     try:
         llm = load_llm_from_env()
     except LLMConfigError as exc:
-        print(f"Config error: {exc.message}\nSet LLM_PROVIDER, LLM_MODEL and LLM_API_KEY in .env")
+        print(f"Config error: {exc.message}\nSet LLM_PROVIDER and LLM_API_KEY in .env")
         return
 
-    print(f"Product Finder CLI ({llm.provider_label}: {llm.model or 'default model'})")
+    print(f"Product Finder CLI ({llm.provider_label}: {llm.model} [fixed])")
     print("Type /reset to start over & /exit to quit")
 
     while True:
