@@ -44,7 +44,6 @@ def _sse(event: dict) -> str:
 
 
 async def _resolve(provider, model, key, base_url, legacy_gemini):
-    # DNS lookups for custom base URLs are blocking, so keep them off the event loop.
     return await asyncio.to_thread(resolve_llm_config, provider, model, key, base_url, legacy_gemini)
 
 
